@@ -168,7 +168,7 @@ BEGIN TRY
     ELSE
         PRINT 'TEST 4A FAILED: Oczekiwano stanu 15, jest ' + CAST(@StockAfterShip AS VARCHAR);
 
-    IF EXISTS (SELECT 1 FROM Orders WHERE OrderID = @TestOrderID AND StatusID = 3 AND CompletionDate IS NOT NULL)
+    IF EXISTS (SELECT 1 FROM Orders WHERE OrderID = @TestOrderID AND StatusID = 5 AND CompletionDate IS NOT NULL)
         PRINT 'TEST 4B PASSED: Status zamówienia zmieniony na "Wysłane".';
     ELSE
         PRINT 'TEST 4B FAILED: Status nie został zaktualizowany.';
